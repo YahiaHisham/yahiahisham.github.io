@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yahia Hisham | Senior Test Automation Engineer & SDET</title>
+<meta name="description" content="ISTQB-certified Senior SDET with 6+ years building scalable automation frameworks across FinTech, Healthcare, Automotive, and SaaS domains.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ROOT & RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:        #06090F;
+  --bg2:       #0C1120;
+  --bg3:       #111827;
+  --accent:    #00FF99;
+  --adim:      rgba(0,255,153,.12);
+  --aborder:   rgba(0,255,153,.18);
+  --accent2:   #FF6B35;
+  --a2dim:     rgba(255,107,53,.1);
+  --text:      #E8EDF5;
+  --muted:     #7B8699;
+  --card:      rgba(12,17,32,.85);
+  --radius:    12px;
+  --ease:      cubic-bezier(.4,0,.2,1);
+  --t:         .3s var(--ease);
+  --fs-display:'Syne', sans-serif;
+  --fs-body:   'DM Sans', sans-serif;
+  --fs-mono:   'DM Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: var(--accent); text-decoration: none; transition: var(--t); }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--aborder); border-radius: 2px; }
+
+/* ============================================================
+   CANVAS
+   ============================================================ */
+#canvas-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  transition: var(--t);
+}
+nav.scrolled {
+  background: rgba(6,9,15,.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--aborder);
+}
+.nav-logo {
+  font-family: var(--fs-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -.02em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+.nav-links a {
+  font-family: var(--fs-mono);
+  font-size: .78rem;
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--adim) !important;
+  border: 1px solid var(--aborder) !important;
+  color: var(--accent) !important;
+  padding: .4rem 1rem;
+  border-radius: 6px;
+}
+.nav-cta:hover { background: var(--accent) !important; color: var(--bg) !important; }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: var(--t);
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 68px; left: 0; right: 0;
+  background: rgba(6,9,15,.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--aborder);
+  padding: 1.5rem 6%;
+  z-index: 999;
+  flex-direction: column;
+  gap: 1rem;
+}
+.mobile-menu a {
+  font-family: var(--fs-mono);
+  font-size: .85rem;
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.mobile-menu a:hover { color: var(--accent); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  overflow: hidden;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 60%, rgba(0,255,153,.03) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 10% 80%, rgba(255,107,53,.03) 0%, transparent 60%);
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--adim);
+  border: 1px solid var(--aborder);
+  border-radius: 100px;
+  padding: .45rem 1.1rem;
+  font-family: var(--fs-mono);
+  font-size: .72rem;
+  color: var(--accent);
+  letter-spacing: .06em;
+  margin-bottom: 2.2rem;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp .6s var(--ease) .1s forwards;
+}
+.pulse-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,255,153,.4); }
+  50% { opacity: .7; box-shadow: 0 0 0 6px rgba(0,255,153,0); }
+}
+.hero-name {
+  font-family: var(--fs-display);
+  font-size: clamp(3.8rem,9vw,7.5rem);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.04em;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(135deg,#E8EDF5 0%,#aab4c8 45%,var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp .7s var(--ease) .25s forwards;
+}
+.hero-title-wrap {
+  font-family: var(--fs-display);
+  font-size: clamp(1.1rem,2.8vw,1.6rem);
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 1.6rem;
+  min-height: 2rem;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp .6s var(--ease) .4s forwards;
+}
+.typed-text { color: var(--accent); }
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent);
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+.hero-desc {
+  font-size: 1.02rem;
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp .6s var(--ease) .55s forwards;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp .6s var(--ease) .7s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--accent);
+  color: var(--bg) !important;
+  padding: .8rem 2rem;
+  border-radius: 8px;
+  font-family: var(--fs-display);
+  font-weight: 700;
+  font-size: .88rem;
+  letter-spacing: .02em;
+  transition: var(--t);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0,255,153,.35);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: transparent;
+  color: var(--text);
+  padding: .8rem 1.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.12);
+  font-family: var(--fs-display);
+  font-weight: 600;
+  font-size: .88rem;
+  transition: var(--t);
+}
+.btn-secondary:hover {
+  border-color: var(--aborder);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp .6s var(--ease) .85s forwards;
+}
+.meta-chip {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: var(--fs-mono);
+  font-size: .72rem;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+.meta-chip svg { flex-shrink: 0; }
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.5s forwards;
+}
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollAnim 2s ease infinite;
+}
+@keyframes scrollAnim {
+  0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  49%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  50%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+.scroll-label {
+  font-family: var(--fs-mono);
+  font-size: .62rem;
+  color: var(--muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   KEYFRAME HELPERS
+   ============================================================ */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   STATS BAR
+   ============================================================ */
+#stats {
+  background: var(--bg2);
+  padding: 0 8%;
+  border-top: 1px solid var(--aborder);
+  border-bottom: 1px solid var(--aborder);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+}
+.stat-item {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid var(--aborder);
+  position: relative;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--fs-display);
+  font-size: clamp(2.5rem,5vw,3.8rem);
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -.04em;
+  margin-bottom: .4rem;
+}
+.stat-label {
+  font-family: var(--fs-mono);
+  font-size: .72rem;
+  color: var(--muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   SECTION BASE
+   ============================================================ */
+section { padding: 7rem 8%; }
+.section-label {
+  font-family: var(--fs-mono);
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .7rem;
+}
+.section-title {
+  font-family: var(--fs-display);
+  font-size: clamp(2rem,4vw,2.8rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--text);
+  margin-bottom: .8rem;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: .98rem;
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+/* ============================================================
+   REVEAL UTILITY
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about { background: var(--bg); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 3rem;
+  align-items: start;
+}
+.about-text p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+.about-highlight { color: var(--accent); font-weight: 500; }
+.about-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.info-card {
+  background: var(--bg2);
+  border: 1px solid var(--aborder);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+}
+.info-card-label {
+  font-family: var(--fs-mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .5rem;
+}
+.info-card-title {
+  font-family: var(--fs-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: .2rem;
+}
+.info-card-sub {
+  font-size: .82rem;
+  color: var(--muted);
+}
+.award-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: rgba(255,180,0,.08);
+  border: 1px solid rgba(255,180,0,.25);
+  border-radius: 6px;
+  padding: .3rem .8rem;
+  font-family: var(--fs-mono);
+  font-size: .72rem;
+  color: #FFB400;
+  margin-top: .6rem;
+}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+#skills { background: var(--bg2); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(290px,1fr));
+  gap: 1.2rem;
+}
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--aborder);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: var(--t);
+  opacity: 0;
+  transform: translateY(18px);
+}
+.skill-card.visible { opacity: 1; transform: translateY(0); }
+.skill-card:hover {
+  border-color: rgba(0,255,153,.4);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(0,0,0,.35);
+}
+.skill-card-header {
+  font-family: var(--fs-display);
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.stag {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 6px;
+  padding: .32rem .65rem;
+  font-family: var(--fs-mono);
+  font-size: .74rem;
+  color: var(--muted);
+  transition: var(--t);
+}
+.stag:hover {
+  background: var(--adim);
+  border-color: var(--aborder);
+  color: var(--accent);
+}
+.stag img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   EXPERIENCE
+   ============================================================ */
+#experience { background: var(--bg); }
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent) 0%, rgba(0,255,153,.1) 80%, transparent 100%);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 3rem;
+  padding-left: 2rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity .65s var(--ease), transform .65s var(--ease);
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+.tl-dot {
+  position: absolute;
+  left: -2.1rem;
+  top: .35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.tl-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0,255,153,.15);
+  animation: dotPulse 2s ease infinite;
+}
+@keyframes dotPulse {
+  0%,100% { box-shadow: 0 0 0 4px rgba(0,255,153,.15); }
+  50% { box-shadow: 0 0 0 8px rgba(0,255,153,.05); }
+}
+.tl-item.part-time .tl-dot { border-color: var(--accent2); }
+.tl-meta {
+  font-family: var(--fs-mono);
+  font-size: .72rem;
+  color: var(--accent);
+  letter-spacing: .05em;
+  margin-bottom: .35rem;
+}
+.tl-item.part-time .tl-meta { color: var(--accent2); }
+.tl-company {
+  font-family: var(--fs-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: .15rem;
+}
+.tl-role {
+  font-size: .9rem;
+  color: var(--muted);
+  margin-bottom: .9rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.pt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  background: var(--a2dim);
+  border: 1px solid rgba(255,107,53,.3);
+  border-radius: 4px;
+  padding: .15rem .55rem;
+  font-family: var(--fs-mono);
+  font-size: .65rem;
+  color: var(--accent2);
+}
+.tl-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  margin-bottom: .9rem;
+}
+.tl-bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: .88rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.tl-bullets li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.tl-bullets li strong { color: var(--accent); font-weight: 600; }
+.tl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.ttag {
+  background: var(--adim);
+  border: 1px solid var(--aborder);
+  border-radius: 4px;
+  padding: .18rem .55rem;
+  font-family: var(--fs-mono);
+  font-size: .68rem;
+  color: var(--accent);
+}
+.tl-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: var(--a2dim);
+  border: 1px solid rgba(255,107,53,.2);
+  border-radius: 6px;
+  padding: .45rem 1rem;
+  font-family: var(--fs-mono);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  color: var(--accent2);
+  text-transform: uppercase;
+  margin: 2.5rem 0 2rem 0;
+}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+#projects { background: var(--bg2); }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(330px,1fr));
+  gap: 1.3rem;
+}
+.proj-card {
+  background: var(--bg3);
+  border: 1px solid var(--aborder);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  transition: var(--t);
+  opacity: 0;
+  transform: translateY(18px);
+  position: relative;
+  overflow: hidden;
+}
+.proj-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.proj-card:hover::after { transform: scaleX(1); }
+.proj-card.visible { opacity: 1; transform: translateY(0); }
+.proj-card:hover {
+  border-color: rgba(0,255,153,.35);
+  transform: translateY(-5px);
+  box-shadow: 0 25px 55px rgba(0,0,0,.4);
+}
+.proj-domain {
+  font-family: var(--fs-mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  color: var(--accent2);
+  text-transform: uppercase;
+  margin-bottom: .65rem;
+}
+.proj-name {
+  font-family: var(--fs-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: .75rem;
+}
+.proj-desc {
+  font-size: .86rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+}
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+}
+.ptag {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 4px;
+  padding: .18rem .55rem;
+  font-family: var(--fs-mono);
+  font-size: .68rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   CERTIFICATIONS
+   ============================================================ */
+#certifications { background: var(--bg); }
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+  gap: 1.2rem;
+  margin-bottom: 4rem;
+}
+.cert-card {
+  background: var(--bg2);
+  border: 1px solid var(--aborder);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  transition: var(--t);
+  opacity: 0;
+  transform: translateY(18px);
+  display: block;
+  color: var(--text);
+}
+.cert-card.visible { opacity: 1; transform: translateY(0); }
+.cert-card:hover {
+  border-color: rgba(0,255,153,.4);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.3);
+}
+.cert-icon {
+  font-size: 2rem;
+  margin-bottom: .9rem;
+  display: block;
+}
+.cert-issuer {
+  font-family: var(--fs-mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .5rem;
+}
+.cert-name {
+  font-family: var(--fs-display);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: .35rem;
+  line-height: 1.3;
+}
+.cert-id {
+  font-family: var(--fs-mono);
+  font-size: .68rem;
+  color: var(--muted);
+}
+.gh-projects-title {
+  font-family: var(--fs-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+  letter-spacing: -.02em;
+}
+.gh-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   ACHIEVEMENTS
+   ============================================================ */
+#achievements { background: var(--bg2); }
+.achieve-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+  gap: 1.2rem;
+}
+.achieve-item {
+  background: var(--bg3);
+  border: 1px solid var(--aborder);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.achieve-item.visible { opacity: 1; transform: translateY(0); }
+.achieve-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+.achieve-text {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.achieve-text strong { color: var(--accent); font-weight: 600; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact { background: var(--bg); text-align: center; }
+.contact-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--bg2);
+  border: 1px solid var(--aborder);
+  border-radius: 20px;
+  padding: 4rem 3rem;
+}
+.contact-wrap p {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+.contact-email {
+  display: block;
+  font-family: var(--fs-display);
+  font-size: clamp(1.1rem,3vw,1.6rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2rem;
+  word-break: break-all;
+}
+.contact-email:hover { color: var(--accent); }
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--aborder);
+  padding: 1.8rem 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy {
+  font-family: var(--fs-mono);
+  font-size: .72rem;
+  color: var(--muted);
+}
+.footer-right {
+  font-family: var(--fs-mono);
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  section { padding: 5rem 6%; }
+  #hero { padding: 0 6%; padding-top: 80px; }
+  .hero-name { font-size: clamp(3rem,10vw,4.5rem); }
+  .about-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--aborder); }
+  .stat-item:nth-child(odd) { border-right: 1px solid var(--aborder); }
+  .stat-item:last-child { border-bottom: none; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  #stats { padding: 0 6%; }
+  .contact-wrap { padding: 2.5rem 1.5rem; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+   NAVBAR
+   ============================================================ -->
+<nav id="navbar">
+  <div class="nav-logo">YH.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#skills" onclick="toggleMenu()">Skills</a>
+  <a href="#experience" onclick="toggleMenu()">Experience</a>
+  <a href="#projects" onclick="toggleMenu()">Projects</a>
+  <a href="#certifications" onclick="toggleMenu()">Certifications</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- ============================================================
+   HERO
+   ============================================================ -->
+<section id="hero">
+  <canvas id="canvas-bg"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="pulse-dot"></div>
+      Available for Remote Worldwide &amp; Relocation
+    </div>
+    <h1 class="hero-name">Yahia<br>Hisham</h1>
+    <div class="hero-title-wrap">
+      <span class="typed-text" id="typed"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-desc">
+      ISTQB-certified Senior SDET with <strong style="color:var(--text)">6+ years</strong> building scalable automation frameworks from scratch. 900+ test scenarios automated across FinTech, Healthcare, Automotive, Telecom &amp; SaaS domains.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:yahia.hisham65@gmail.com" class="btn-primary">✉ Get In Touch</a>
+      <a href="https://www.linkedin.com/in/yahiaelaydy/" target="_blank" rel="noopener" class="btn-secondary">LinkedIn →</a>
+      <a href="https://github.com/YahiaHisham" target="_blank" rel="noopener" class="btn-secondary">GitHub →</a>
+    </div>
+    <div class="hero-meta">
+      <span class="meta-chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Cairo, Egypt
+      </span>
+      <span class="meta-chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 10 19.79 19.79 0 0 1 1 1.55 2 2 0 0 1 2.96.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 7.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 15.92"/></svg>
+        +20 1111 80 5997
+      </span>
+      <span class="meta-chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        yahia.hisham65@gmail.com
+      </span>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+   STATS
+   ============================================================ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num" data-target="6" data-suffix="+">0</div>
+      <div class="stat-label">Years of<br>Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="900" data-suffix="+">0</div>
+      <div class="stat-label">Test Scenarios<br>Automated</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="70" data-suffix="%">0</div>
+      <div class="stat-label">Max Coverage<br>Achieved</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="5" data-suffix="+">0</div>
+      <div class="stat-label">Frameworks Built<br>from Scratch</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   ABOUT
+   ============================================================ -->
+<section id="about">
+  <div class="section-label">// about me</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm an <span class="about-highlight">ISTQB-certified Senior Software Test Automation Engineer and Senior SDET</span> with 6+ years of experience across web, mobile, API, database, cloud-based, and CI/CD-integrated testing.</p>
+      <p>I specialize in building scalable automation frameworks from scratch — delivered across industries including <span class="about-highlight">FinTech, Healthcare, Automotive/Fleet, F&B SaaS, Commercial Real Estate, InsurTech, and Telecom</span>. My frameworks span Playwright, TypeScript, Selenium, Java, Robot Framework, REST Assured, and SHAFT Engine.</p>
+      <p>Beyond code, I've mentored junior testers, led QA efforts on 12–19 member teams, ran knowledge-sharing sessions, and was recognized as <span class="about-highlight">Employee of the Year</span> at Foodics Technology Department in 2024. I am fully open to remote opportunities worldwide and relocation.</p>
+    </div>
+    <div class="about-cards">
+      <div class="info-card">
+        <div class="info-card-label">Education</div>
+        <div class="info-card-title">B.Sc. Computer Science</div>
+        <div class="info-card-sub">Ahram Canadian University · 2021</div>
+        <div class="info-card-sub">Major: Software Engineering · Grade: Excellent</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Languages</div>
+        <div style="display:flex;gap:2rem;margin-top:.3rem;">
+          <div><div class="info-card-title">Arabic</div><div class="info-card-sub">Native</div></div>
+          <div><div class="info-card-title">English</div><div class="info-card-sub">Fluent</div></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Recognition</div>
+        <div class="info-card-title">🏆 Employee of the Year</div>
+        <div class="info-card-sub">Foodics Technology Department · January 2024</div>
+        <div class="award-badge">⭐ Award Winner</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Open To</div>
+        <div class="info-card-title">Remote Worldwide</div>
+        <div class="info-card-sub">Open to relocation · Full-time &amp; Consulting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   SKILLS
+   ============================================================ -->
+<section id="skills">
+  <div class="section-label">// technical skills</div>
+  <h2 class="section-title">Tech Stack</h2>
+  <p class="section-sub">Tools and technologies across automation, programming, cloud, and DevOps.</p>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-header">⚡ Automation Frameworks</div>
+      <div class="skill-tags">
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" alt="Playwright">Playwright</span>
+        <span class="stag">🔬 Selenium WebDriver</span>
+        <span class="stag">🤖 Robot Framework</span>
+        <span class="stag">⚙️ SHAFT Engine</span>
+        <span class="stag">🥒 Cucumber</span>
+        <span class="stag">🧪 TestNG</span>
+        <span class="stag">📊 Allure Reports</span>
+        <span class="stag">🛡️ REST Assured</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">💻 Programming Languages</div>
+      <div class="skill-tags">
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TS">TypeScript</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java">Java</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python">Python</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="SQL">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">🚀 CI/CD & DevOps</div>
+      <div class="skill-tags">
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub">GitHub Actions</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg" alt="Azure">Azure DevOps</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg" alt="Jenkins">Jenkins</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git">Git</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">🔌 API Testing</div>
+      <div class="skill-tags">
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="Postman">Postman</span>
+        <span class="stag">🛡️ REST Assured</span>
+        <span class="stag">📋 Swagger</span>
+        <span class="stag">✅ Request/Response Validation</span>
+        <span class="stag">🔄 API Regression</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">☁️ Cloud & Databases</div>
+      <div class="skill-tags">
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS">AWS</span>
+        <span class="stag">📡 IoT Core</span>
+        <span class="stag">📊 CloudWatch</span>
+        <span class="stag">⏱️ Timestream</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL">MySQL</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="MongoDB">MongoDB</span>
+        <span class="stag">🗄️ DynamoDB</span>
+        <span class="stag">🗃️ SQL Server</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">🏗️ Framework Design Patterns</div>
+      <div class="skill-tags">
+        <span class="stag">📄 Page Object Model</span>
+        <span class="stag">🔧 Fixtures</span>
+        <span class="stag">🔐 Auth Handling</span>
+        <span class="stag">💾 Storage State</span>
+        <span class="stag">⚡ Parallel Execution</span>
+        <span class="stag">🔁 Retry Logic</span>
+        <span class="stag">🏷️ Test Tagging</span>
+        <span class="stag">🌍 Env Switching</span>
+        <span class="stag">📦 Global Setup/Teardown</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">📱 Testing Areas</div>
+      <div class="skill-tags">
+        <span class="stag">🖥️ UI Testing</span>
+        <span class="stag">📱 Mobile Android/iOS</span>
+        <span class="stag">🔌 API Testing</span>
+        <span class="stag">🗄️ Database Testing</span>
+        <span class="stag">🌐 Bilingual EN/AR</span>
+        <span class="stag">💨 Smoke Testing</span>
+        <span class="stag">♻️ Regression</span>
+        <span class="stag">🔗 E2E Testing</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">🛠️ Tools & Collaboration</div>
+      <div class="skill-tags">
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" alt="JIRA">JIRA</span>
+        <span class="stag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/confluence/confluence-original.svg" alt="Confluence">Confluence</span>
+        <span class="stag">📌 Trello</span>
+        <span class="stag">🤖 GitHub Copilot</span>
+        <span class="stag">✏️ Cursor AI</span>
+        <span class="stag">🔔 Slack Integration</span>
+        <span class="stag">📊 MS Teams</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+   EXPERIENCE
+   ============================================================ -->
+<section id="experience">
+  <div class="section-label">// work experience</div>
+  <h2 class="section-title">Career Timeline</h2>
+  <p class="section-sub">Full-time roles and international consulting engagements across 6+ years.</p>
+
+  <div class="timeline">
+
+    <!-- Luxoft / VW -->
+    <div class="tl-item">
+      <div class="tl-dot active"></div>
+      <div class="tl-meta">Jan 2025 – Present · Egypt</div>
+      <div class="tl-company">Luxoft / Volkswagen</div>
+      <div class="tl-role">Senior Test Automation Engineer</div>
+      <ul class="tl-bullets">
+        <li>Built a <strong>Playwright + TypeScript</strong> automation framework from scratch for Volkswagen Fleet Control — an internal platform managing fleet onboarding, specifications, and availability.</li>
+        <li>Automated ~150 UI and API test cases covering web portals, backend services, and <strong>AWS integrations</strong> (CloudWatch, Timestream, IoT Core, DynamoDB).</li>
+        <li>Designed framework with POM, global setup/teardown, auth handling, storage state, test tagging, env switching, parallel execution, and retry logic.</li>
+        <li>Integrated CI into <strong>GitHub Actions</strong> on pull requests and post-merge to main; led 1 junior tester within a 12-member team.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="ttag">Playwright</span><span class="ttag">TypeScript</span><span class="ttag">GitHub Actions</span><span class="ttag">AWS</span><span class="ttag">Fleet / Automotive</span>
+      </div>
+    </div>
+
+    <!-- Rasan -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">May 2024 – Jan 2025 · Egypt</div>
+      <div class="tl-company">Rasan</div>
+      <div class="tl-role">Senior Test Automation Engineer</div>
+      <ul class="tl-bullets">
+        <li>Built <strong>Robot Framework</strong> (API) + <strong>Playwright</strong> (UI) automation for Awal Mazad, a car auction platform.</li>
+        <li>Covered web, mobile, API, and database layers (~100 scenarios) integrated into <strong>Azure DevOps</strong> pipelines.</li>
+        <li>Delivered <strong>Playwright knowledge-sharing sessions</strong> for the QA team; led E2E testing in English and Arabic.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="ttag">Playwright</span><span class="ttag">Robot Framework</span><span class="ttag">Azure DevOps</span><span class="ttag">Mobile Testing</span><span class="ttag">InsurTech</span>
+      </div>
+    </div>
+
+    <!-- Foodics -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">Dec 2022 – Apr 2024 · Egypt</div>
+      <div class="tl-company">Foodics</div>
+      <div class="tl-role">Senior Test Automation Engineer</div>
+      <ul class="tl-bullets">
+        <li>Built <strong>Selenium + Java + SHAFT Engine + TestNG + Cucumber + REST Assured</strong> framework from scratch for payments, merchant portal, mobile app, and APIs.</li>
+        <li>Drove automation coverage from <strong>10% → 70%</strong> across 200+ UI and API scenarios; integrated with GitHub Actions and Azure DevOps.</li>
+        <li>Officially mentored 2 junior testers, onboarded 1 new hire, and trained fresh graduates across a 19-member tech team.</li>
+        <li>🏆 <strong>Employee of the Year — Foodics Technology Department, January 2024.</strong></li>
+      </ul>
+      <div class="tl-tags">
+        <span class="ttag">Selenium</span><span class="ttag">Java</span><span class="ttag">SHAFT Engine</span><span class="ttag">REST Assured</span><span class="ttag">Confluence</span><span class="ttag">F&B SaaS</span>
+      </div>
+    </div>
+
+    <!-- Vodafone -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">Feb 2021 – Nov 2022 · Egypt</div>
+      <div class="tl-company">_VOIS — Vodafone</div>
+      <div class="tl-role">Test Automation Engineer</div>
+      <ul class="tl-bullets">
+        <li>Automated ~70 scenarios using <strong>Selenium, Java, TestNG, Cucumber, REST Assured, and SHAFT Engine</strong> for Vodafone retail store web and mobile apps.</li>
+        <li>Validated Android and iOS flows in English and Arabic; integrated suites into <strong>Jenkins</strong> and GitHub Actions.</li>
+        <li>Performed UI, API, mobile, and database testing within a 12-member team; collaborated on defect analysis and release validation.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="ttag">Selenium</span><span class="ttag">Java</span><span class="ttag">TestNG</span><span class="ttag">Cucumber</span><span class="ttag">Jenkins</span><span class="ttag">Telecom</span>
+      </div>
+    </div>
+
+    <!-- CashCall -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">Jan 2020 – Jan 2021 · Egypt</div>
+      <div class="tl-company">CashCall</div>
+      <div class="tl-role">Software Quality Engineer</div>
+      <ul class="tl-bullets">
+        <li>Manual, API, and database testing for a FinTech mobile app covering payments, bill pay, and recharge flows.</li>
+        <li>Validated APIs with <strong>Postman</strong> and verified data consistency with <strong>MySQL</strong>; tracked defects in JIRA within a 7-member team.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="ttag">Manual QA</span><span class="ttag">Postman</span><span class="ttag">MySQL</span><span class="ttag">JIRA</span><span class="ttag">FinTech</span>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="tl-divider">◈ Part-Time Remote Consulting Engagements</div>
+
+    <!-- Bisnow -->
+    <div class="tl-item part-time">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">Mar 2025 – Apr 2026 · Remote · Commercial Real Estate / SaaS</div>
+      <div class="tl-company">Bisnow</div>
+      <div class="tl-role">Senior Test Automation Engineer <span class="pt-badge">◉ Part-Time Remote</span></div>
+      <ul class="tl-bullets">
+        <li>Fully migrated legacy <strong>Selenium → Playwright + TypeScript</strong> (~180 tests); reduced execution from ~5h to <strong>&lt;3h</strong>.</li>
+        <li>Automated and maintained ~260 scenarios; configured <strong>Allure Reports</strong> with screenshots, videos, traces, and retries.</li>
+        <li>Integrated GitHub Actions pipeline results with <strong>Slack and Microsoft Teams</strong>; collaborated with US-based stakeholders.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="ttag">Playwright</span><span class="ttag">TypeScript</span><span class="ttag">Selenium Migration</span><span class="ttag">Allure</span><span class="ttag">Slack</span><span class="ttag">US Remote</span>
+      </div>
+    </div>
+
+    <!-- Capital Rx -->
+    <div class="tl-item part-time">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">Jan 2024 – Feb 2025 · Remote · Healthcare Technology</div>
+      <div class="tl-company">Capital Rx</div>
+      <div class="tl-role">Senior Test Automation Engineer <span class="pt-badge">◉ Part-Time Remote</span></div>
+      <ul class="tl-bullets">
+        <li>Built a <strong>Playwright + TypeScript POM framework from scratch</strong> for US healthcare technology workflows.</li>
+        <li>Automated ~140 UI, API, and regression scenarios; integrated with <strong>GitHub Actions</strong> and configured <strong>Allure Reports</strong>.</li>
+        <li>Connected pipeline results to Slack and Microsoft Teams; improved coverage, stabilized flaky tests, and worked with US stakeholders.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="ttag">Playwright</span><span class="ttag">TypeScript</span><span class="ttag">Healthcare</span><span class="ttag">GitHub Actions</span><span class="ttag">Allure</span><span class="ttag">US Remote</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+   PROJECTS
+   ============================================================ -->
+<section id="projects">
+  <div class="section-label">// selected projects</div>
+  <h2 class="section-title">Projects I've Worked On</h2>
+  <p class="section-sub">Key automation engineering projects across diverse industries and tech stacks.</p>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-domain">🚗 Automotive / Fleet</div>
+      <div class="proj-name">Volkswagen Fleet Control</div>
+      <div class="proj-desc">Fleet onboarding and configuration platform for managing new fleet setup, specifications, and availability. Built Playwright + TypeScript automation, validated APIs, tested AWS-backed services, and integrated tests into GitHub Actions CI.</div>
+      <div class="proj-tags">
+        <span class="ptag">Playwright</span><span class="ptag">TypeScript</span><span class="ptag">AWS</span><span class="ptag">GitHub Actions</span><span class="ptag">Page Object Model</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-domain">🏎️ InsurTech / Auction</div>
+      <div class="proj-name">Awal Mazad — Car Auction Platform</div>
+      <div class="proj-desc">Car auction platform covering web, mobile, API, and database testing layers. Built automation using Robot Framework and Playwright, integrated tests with Azure DevOps, and delivered Playwright knowledge-sharing sessions for the QA team.</div>
+      <div class="proj-tags">
+        <span class="ptag">Robot Framework</span><span class="ptag">Playwright</span><span class="ptag">Azure DevOps</span><span class="ptag">Mobile</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-domain">💳 FinTech / Payments</div>
+      <div class="proj-name">Foodics Pay</div>
+      <div class="proj-desc">Payments product covering payment flows, APIs, merchant scenarios, and business rules. Improved automation coverage from 10% to 70%, documented payment knowledge in Confluence, and supported release quality for all payment features.</div>
+      <div class="proj-tags">
+        <span class="ptag">Selenium</span><span class="ptag">Java</span><span class="ptag">REST Assured</span><span class="ptag">SHAFT Engine</span><span class="ptag">Confluence</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-domain">📱 Telecom / Retail</div>
+      <div class="proj-name">Vodafone Stores Applications</div>
+      <div class="proj-desc">Retail store web and mobile applications for Vodafone. Automated UI and API scenarios using Selenium, Java, TestNG, Cucumber, REST Assured, and SHAFT Engine with bilingual (EN/AR) Android and iOS mobile coverage.</div>
+      <div class="proj-tags">
+        <span class="ptag">Selenium</span><span class="ptag">Java</span><span class="ptag">TestNG</span><span class="ptag">Cucumber</span><span class="ptag">Bilingual</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-domain">🏥 Healthcare Technology</div>
+      <div class="proj-name">Capital Rx — Healthcare Platform</div>
+      <div class="proj-desc">Remote consulting for a US healthcare tech company. Built Playwright + TypeScript automation framework from scratch, integrated GitHub Actions CI, configured Allure reporting, and connected pipeline results to Slack and Teams.</div>
+      <div class="proj-tags">
+        <span class="ptag">Playwright</span><span class="ptag">TypeScript</span><span class="ptag">Allure Reports</span><span class="ptag">GitHub Actions</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-domain">🏢 Commercial Real Estate / SaaS</div>
+      <div class="proj-name">Bisnow — CRE Platform</div>
+      <div class="proj-desc">Remote consulting for a US CRE company. Migrated 180 Selenium tests to Playwright, automated 260+ scenarios, reduced execution time from 5h to under 3h, improved Allure reporting, and stabilized all flaky tests.</div>
+      <div class="proj-tags">
+        <span class="ptag">Playwright</span><span class="ptag">TypeScript</span><span class="ptag">Selenium → PW Migration</span><span class="ptag">Allure</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+   CERTIFICATIONS
+   ============================================================ -->
+<section id="certifications">
+  <div class="section-label">// certifications & credentials</div>
+  <h2 class="section-title">Industry Recognition</h2>
+  <p class="section-sub">ISTQB and AWS certifications verifying expertise in software testing and cloud.</p>
+  <div class="certs-grid">
+
+    <a class="cert-card" href="https://scr.istqb.org/?name=&number=260216324" target="_blank" rel="noopener">
+      <span class="cert-icon">🤖</span>
+      <div class="cert-issuer">ISTQB</div>
+      <div class="cert-name">Certified Tester — GenAI Tester</div>
+      <div class="cert-id">#260216324 · Verify →</div>
+    </a>
+
+    <a class="cert-card" href="https://scr.istqb.org/?name=&number=220602007" target="_blank" rel="noopener">
+      <span class="cert-icon">⚡</span>
+      <div class="cert-issuer">ISTQB</div>
+      <div class="cert-name">Certified Tester — Agile Tester</div>
+      <div class="cert-id">#220602007 · Verify →</div>
+    </a>
+
+    <a class="cert-card" href="https://scr.istqb.org/?name=&number=211124018" target="_blank" rel="noopener">
+      <span class="cert-icon">📋</span>
+      <div class="cert-issuer">ISTQB</div>
+      <div class="cert-name">Certified Tester — Foundation Level</div>
+      <div class="cert-id">#211124018 · Verify →</div>
+    </a>
+
+    <a class="cert-card" href="https://www.credly.com/badges/466ca1d2-c030-4d9b-a69e-8c9d5678bcbb/public_url" target="_blank" rel="noopener">
+      <span class="cert-icon">☁️</span>
+      <div class="cert-issuer">Amazon Web Services</div>
+      <div class="cert-name">AWS Certified Cloud Practitioner</div>
+      <div class="cert-id">View on Credly →</div>
+    </a>
+
+  </div>
+
+  <div class="section-label">// open source</div>
+  <h3 class="gh-projects-title">GitHub Practice Projects</h3>
+  <div class="gh-links">
+    <a href="https://github.com/YahiaHisham/Selenium-UI-Practice" target="_blank" rel="noopener" class="btn-secondary">
+      ⭐ Selenium UI Practice →
+    </a>
+    <a href="https://github.com/YahiaHisham/Playwright-using-TS-Automation-Excercise" target="_blank" rel="noopener" class="btn-secondary">
+      ⭐ Playwright TypeScript Automation →
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+   KEY ACHIEVEMENTS
+   ============================================================ -->
+<section id="achievements">
+  <div class="section-label">// key achievements</div>
+  <h2 class="section-title">Impact at a Glance</h2>
+  <p class="section-sub">Measurable results and milestones across 6+ years of automation engineering.</p>
+  <div class="achieve-grid">
+    <div class="achieve-item">
+      <div class="achieve-icon">🚀</div>
+      <div class="achieve-text">Automated and maintained <strong>900+ test scenarios</strong> across full-time and part-time consulting engagements globally.</div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-icon">📈</div>
+      <div class="achieve-text">Improved Foodics automation coverage from <strong>10% to 70%</strong> across UI and API test suites.</div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-icon">⚡</div>
+      <div class="achieve-text">Migrated Bisnow's Selenium suite to Playwright, reducing execution time from <strong>~5h to &lt;3h</strong>.</div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-icon">🏗️</div>
+      <div class="achieve-text">Built automation frameworks from scratch for <strong>Luxoft/VW, Foodics, Capital Rx, Bisnow, and Rasan</strong>.</div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-icon">🔗</div>
+      <div class="achieve-text">Integrated test automation into <strong>GitHub Actions, Azure DevOps, and Jenkins</strong> across multiple organizations.</div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-icon">🏆</div>
+      <div class="achieve-text">Trained 6 people, led junior testers, and received <strong>Employee of the Year</strong> at Foodics Technology Department in 2024.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   CONTACT
+   ============================================================ -->
+<section id="contact">
+  <div class="section-label">// contact</div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <div class="contact-wrap reveal">
+    <p>Open to remote opportunities worldwide and relocation. Whether it's a full-time Senior SDET role or a consulting engagement — I'd love to talk.</p>
+    <a href="mailto:yahia.hisham65@gmail.com" class="contact-email">yahia.hisham65@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/yahiaelaydy/" target="_blank" rel="noopener" class="btn-primary">LinkedIn Profile</a>
+      <a href="https://github.com/YahiaHisham" target="_blank" rel="noopener" class="btn-secondary">GitHub →</a>
+      <a href="tel:+201111805997" class="btn-secondary">📞 +20 1111 80 5997</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   FOOTER
+   ============================================================ -->
+<footer>
+  <div class="footer-copy">© 2025 Yahia Hisham · Built with precision. Tested to perfection.</div>
+  <div class="footer-right">Cairo, Egypt · Open to Remote Worldwide & Relocation</div>
+</footer>
+
+<!-- ============================================================
+   SCRIPTS
+   ============================================================ -->
+<script>
+/* ---- CANVAS PARTICLE NETWORK ---- */
+(function () {
+  const canvas = document.getElementById('canvas-bg');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles;
+  const COUNT = 70, MAX_DIST = 120;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function initParticles() {
+    particles = Array.from({ length: COUNT }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.8 + 0.8,
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < COUNT; i++) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,255,153,0.25)';
+      ctx.fill();
+      for (let j = i + 1; j < COUNT; j++) {
+        const q = particles[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < MAX_DIST) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(0,255,153,${0.07 * (1 - d / MAX_DIST)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  initParticles();
+  draw();
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+})();
+
+/* ---- NAVBAR SCROLL ---- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ---- MOBILE MENU ---- */
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+
+/* ---- TYPING ANIMATION ---- */
+const roles = [
+  'Senior Test Automation Engineer',
+  'Senior SDET',
+  'QA Framework Architect',
+  'ISTQB-Certified Test Lead',
+];
+let ri = 0, ci = 0, deleting = false;
+const el = document.getElementById('typed');
+
+function type() {
+  const r = roles[ri];
+  if (!deleting) {
+    el.textContent = r.slice(0, ci + 1);
+    ci++;
+    if (ci === r.length) { deleting = true; setTimeout(type, 2000); return; }
+  } else {
+    el.textContent = r.slice(0, ci - 1);
+    ci--;
+    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+  }
+  setTimeout(type, deleting ? 38 : 68);
+}
+type();
+
+/* ---- COUNTER ANIMATION ---- */
+function animCount(el) {
+  const target = +el.dataset.target;
+  const suffix = el.dataset.suffix || '+';
+  const dur = 1600;
+  const start = Date.now();
+  (function run() {
+    const p = Math.min((Date.now() - start) / dur, 1);
+    const v = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+    el.textContent = v + (p === 1 ? suffix : '');
+    if (p < 1) requestAnimationFrame(run);
+  })();
+}
+
+new IntersectionObserver((es, obs) => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num').forEach(animCount);
+      obs.disconnect();
+    }
+  });
+}, { threshold: 0.4 }).observe(document.getElementById('stats'));
+
+/* ---- SCROLL REVEAL ---- */
+const revealObs = new IntersectionObserver((es) => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .skill-card, .tl-item, .proj-card, .cert-card, .achieve-item').forEach((el, i) => {
+  const siblings = Array.from(el.parentNode.children).filter(c => c.classList.contains(el.classList[0]));
+  const idx = siblings.indexOf(el);
+  if (idx >= 0) el.style.transitionDelay = `${idx * 0.07}s`;
+  revealObs.observe(el);
+});
+</script>
+</body>
+</html>
